@@ -1,0 +1,1281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreamLine Co-op — Unified Dairy Operations System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00446C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F5C8E',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#006C53',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1FAE5',
+        'on-secondary-container': '#00513E',
+        'tertiary': '#0369A1',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#E0F2FE',
+        'on-tertiary-container': '#0C4A6E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'warning': '#0F5C8E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#E0F2FE',
+        'on-warning-container': '#00446C',
+        'background': '#F8FAFC',
+        'on-background': '#161C23',
+        'surface': '#F8FAFC',
+        'surface-dim': '#DADADA',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E8EEF5',
+        'surface-container-high': '#DDE5EE',
+        'surface-container-highest': '#D1DBE6',
+        'on-surface': '#161C23',
+        'surface-variant': '#DDE5EE',
+        'on-surface-variant': '#41474F',
+        'outline': '#717880',
+        'outline-variant': '#C1C7D0',
+        'inverse-surface': '#2B3138',
+        'inverse-on-surface': '#F1F5F9',
+        'inverse-primary': '#96CBFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between p-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water_drop</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">CreamLine</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Center #04 • North</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-xs">
+          <button type="button" data-nav="overview" aria-current="page" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </button>
+          <button type="button" data-nav="production" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Milk Production</span>
+          </button>
+          <button type="button" data-nav="payments" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Payments</span>
+          </button>
+          <button type="button" data-nav="users" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Users &amp; Members</span>
+          </button>
+          <button type="button" data-nav="veterinary" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medical_services</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Veterinary</span>
+          </button>
+          <button type="button" data-nav="delivery" class="nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            <span class="text-label-lg" data-design-text-token="label-lg">Delivery</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Morning Shift</span>
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Live</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Chiller Tank A: 3.8°C</span>
+        </div>
+
+        <div class="flex items-center gap-sm px-xs py-xs">
+          <div class="w-9 h-9 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-label text-label-md shrink-0">
+            GW
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Grace Wanjiku</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Collection Clerk</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Unified Workspace -->
+    <main class="flex-1 min-w-0 p-lg lg:p-xl max-w-[1440px]">
+
+      <!-- PAGE 1: OPERATIONS OVERVIEW -->
+      <section id="page-overview" class="app-page flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Operations Overview</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Daily milk intake, cooperative payout readiness, and active member summary for Dec 7, 2026.</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <button type="button" data-nav-target="users" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span class="text-label-lg" data-design-text-token="label-lg">Add Member</span>
+            </button>
+            <button type="button" data-nav-target="production" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span class="text-label-lg" data-design-text-token="label-lg">Record Milk Intake</span>
+            </button>
+          </div>
+        </header>
+
+        <section aria-label="Key metrics" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Today&#39;s Intake</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4,820.5 L</span>
+              <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">+6.4% vs 7-day avg</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Pending Payouts</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">$6,412.80</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">18 farmers due Dec 10</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Avg Fat / SNF</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4.4% / 8.7%</span>
+              <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">Grade A threshold met</span>
+            </div>
+          </article>
+
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Active Members</span>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-tertiary-container text-on-tertiary-container shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              </span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">142</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">134 farmers • 8 buyers</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+          <article class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">7-Day Milk Collection Volume</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Combined Morning (AM) and Evening (PM) intake in liters</p>
+              </div>
+              <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container-low text-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Weekly Total: 31,940 L</span>
+            </header>
+
+            <div class="grid grid-cols-7 gap-sm items-end pt-md min-h-[220px]">
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,210</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 76%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Mon</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,480</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 82%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Tue</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,390</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 80%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Wed</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,610</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 86%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Thu</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,710</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 89%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Fri</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4,720</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary-container rounded-md" style="height: 90%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Sat</span>
+              </div>
+              <div class="flex flex-col items-center gap-xs">
+                <span class="font-mono text-mono-sm text-primary tabular-nums">4,820</span>
+                <div class="w-full bg-surface-container-low rounded-md overflow-hidden flex items-end h-[140px]">
+                  <div class="w-full bg-primary rounded-md" style="height: 95%;"></div>
+                </div>
+                <span class="font-label text-label-md text-primary">Today</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-md">
+              <header class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Buyer Dispatches</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md shrink-0">2 Active</span>
+              </header>
+
+              <div class="flex flex-col gap-sm">
+                <div class="p-md rounded-md bg-surface-container-low flex items-center justify-between gap-sm">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-md text-on-surface">Alpine Dairy</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Tanker #02 • 3,200 L</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">$4,160.00</span>
+                </div>
+
+                <div class="p-md rounded-md bg-surface-container-low flex items-center justify-between gap-sm">
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-title text-title-md text-on-surface">MeadowFresh</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">Chilled Van • 1,450 L</span>
+                  </div>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">$1,957.50</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between gap-sm pt-sm border-t border-outline-variant">
+              <span class="font-body text-body-sm text-on-surface-variant">Next settlement: Dec 10</span>
+              <button type="button" data-nav-target="payments" class="inline-flex items-center justify-center px-md py-sm min-h-[40px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change shrink-0">
+                <span class="text-label-lg" data-design-text-token="label-lg">Manage Payments</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <section class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Milk Collections</h2>
+            <button type="button" data-nav-target="production" class="font-label text-label-lg text-primary hover:underline">View full shift log</button>
+          </div>
+
+          <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Batch ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Farmer</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Route</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Volume</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Fat / SNF</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Accrued Value</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0842</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Samuel Kiprop</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">North Ridge</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">48.5 L</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.4% / 8.7%</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$29.10</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Verified</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0841</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Beatrice Muthoni</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Riverbank</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">62.0 L</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.6% / 8.9%</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$38.44</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Verified</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- PAGE 2: DAILY MILK PRODUCTION LOG -->
+      <section id="page-production" class="app-page hidden flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Daily Milk Production Log</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Record farmer milk deliveries, verify butterfat and SNF readings, and track shift totals.</p>
+          </div>
+          <div class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <button type="button" data-shift="AM" class="shift-btn px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Morning (AM)</button>
+            <button type="button" data-shift="PM" class="shift-btn px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Evening (PM)</button>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex flex-col gap-xs pb-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface">Record Milk Delivery</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Rate auto-calculates from base price ($0.58/L) + fat bonus.</p>
+            </header>
+
+            <form id="milk-log-form" class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Farmer</span>
+                <select id="farmer-select" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="FRM-104|Samuel Kiprop|North Ridge">FRM-104 — Samuel Kiprop (North Ridge)</option>
+                  <option value="FRM-108|Beatrice Muthoni|Riverbank">FRM-108 — Beatrice Muthoni (Riverbank)</option>
+                  <option value="FRM-112|David Ochieng|Valley Meadow">FRM-112 — David Ochieng (Valley Meadow)</option>
+                  <option value="FRM-119|Esther Chebet|Highland Spur">FRM-119 — Esther Chebet (Highland Spur)</option>
+                  <option value="FRM-125|Peter Njoroge|North Ridge">FRM-125 — Peter Njoroge (North Ridge)</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Volume (Liters)</span>
+                  <input id="volume-input" type="number" step="0.5" min="1" value="38.0" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Chiller Tank</span>
+                  <select id="tank-select" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="Tank A">Tank A (3.8°C)</option>
+                    <option value="Tank B">Tank B (4.0°C)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Butterfat %</span>
+                  <input id="fat-input" type="number" step="0.1" min="2.5" max="7.0" value="4.4" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">SNF %</span>
+                  <input id="snf-input" type="number" step="0.1" min="6.0" max="11.0" value="8.7" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+
+              <div class="p-md rounded-md bg-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">Calculated Payout</span>
+                <span id="calc-payout" class="font-mono text-headline-sm text-primary tabular-nums">$22.80</span>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+                <span class="text-label-lg">Record Milk Intake</span>
+              </button>
+            </form>
+          </article>
+
+          <div class="lg:col-span-8 flex flex-col gap-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant">Shift Total Volume</span>
+                <span id="shift-total-liters" class="font-headline text-headline-lg text-on-surface tabular-nums">229.0 L</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant">Deliveries Logged</span>
+                <span id="shift-count" class="font-headline text-headline-lg text-on-surface tabular-nums">5</span>
+              </div>
+              <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface-variant">Shift Accrued Value</span>
+                <span id="shift-total-value" class="font-headline text-headline-lg text-secondary tabular-nums">$138.19</span>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm">
+              <div class="px-md py-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-sm">
+                <h2 class="font-headline text-headline-sm text-on-surface">Shift Collection Ledger</h2>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+                  <input id="log-search" type="search" placeholder="Filter by farmer or batch..." class="rounded-full border border-outline-variant bg-surface-container-low pl-2xl pr-md py-xs text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </div>
+              </div>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant bg-surface-container-low">
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Batch</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Farmer</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Time</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Volume</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Fat / SNF</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Value</th>
+                    <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Quality</th>
+                  </tr>
+                </thead>
+                <tbody id="milk-ledger-body" class="divide-y divide-outline-variant">
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0842</span></td>
+                    <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Samuel Kiprop</span></td>
+                    <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">06:42 AM</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">48.5 L</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.4% / 8.7%</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$29.10</span></td>
+                    <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Verified</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0841</span></td>
+                    <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Beatrice Muthoni</span></td>
+                    <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">06:35 AM</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">62.0 L</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.6% / 8.9%</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$38.44</span></td>
+                    <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Verified</span></td>
+                  </tr>
+                  <tr class="hover:bg-surface-container-low">
+                    <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0840</span></td>
+                    <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">David Ochieng</span></td>
+                    <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">06:24 AM</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">35.0 L</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4.2% / 8.5%</span></td>
+                    <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$20.30</span></td>
+                    <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Lab Check</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- PAGE 3: FARMER & BUYER PAYMENTS -->
+      <section id="page-payments" class="app-page hidden flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Farmer &amp; Buyer Payments</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Settle weekly farmer milk payouts, record deductions, and track buyer invoice collections.</p>
+          </div>
+          <div class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-container-low border border-outline-variant" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-tab="farmers" class="pay-tab px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Farmer Payouts</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="buyers" class="pay-tab px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Buyer Invoices</button>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Total Payable (Dec 1–7)</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">$6,412.80</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Across 18 active farmer accounts</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Settled This Week</span>
+            <span id="settled-total" class="font-headline text-headline-lg text-secondary tabular-nums">$3,984.00</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Mobile Money &amp; Co-op Bank</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Buyer Receivables</span>
+            <span class="font-headline text-headline-lg text-tertiary tabular-nums">$6,117.50</span>
+            <span class="font-body text-body-sm text-on-surface-variant">2 bulk off-taker invoices open</span>
+          </article>
+        </section>
+
+        <section id="panel-farmers" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex flex-col gap-xs pb-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface">Record Payment</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Disburse funds directly to a farmer&#39;s registered payout method.</p>
+            </header>
+
+            <form id="payment-form" class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Recipient Farmer</span>
+                <select id="pay-farmer" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="FRM-112|David Ochieng|840.00">David Ochieng — Due $840.00</option>
+                  <option value="FRM-125|Peter Njoroge|696.00">Peter Njoroge — Due $696.00</option>
+                  <option value="FRM-104|Samuel Kiprop|1142.00">Samuel Kiprop — Due $1,142.00</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Gross Amount ($)</span>
+                  <input id="pay-amount" type="number" step="0.01" value="840.00" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Deduction ($)</span>
+                  <input id="pay-deduction" type="number" step="0.01" value="45.00" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Payment Channel</span>
+                <select id="pay-method" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Mobile Money">Mobile Money (M-Pesa)</option>
+                  <option value="Bank Transfer">Co-op Bank Transfer</option>
+                  <option value="Cashier Desk">Cashier Desk Voucher</option>
+                </select>
+              </label>
+
+              <div class="p-md rounded-md bg-surface-container-low flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant">Net Disbursement</span>
+                <span id="net-payout" class="font-mono text-headline-sm text-secondary tabular-nums">$795.00</span>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span class="text-label-lg">Settle Payout</span>
+              </button>
+            </form>
+          </article>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-x-auto">
+            <div class="px-md py-md border-b border-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Weekly Farmer Payout Ledger</h2>
+              <span class="font-body text-body-sm text-on-surface-variant">Period: Dec 1 – Dec 7, 2026</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Payout ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Farmer</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Liters</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Net Payout</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Channel</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="payout-ledger-body" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#PAY-2041</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Beatrice Muthoni</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">418.0 L</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$1,488.00</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Mobile Money</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Settled</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#PAY-2043</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Samuel Kiprop</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">330.0 L</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$1,142.00</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Mobile Money</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="panel-buyers" class="hidden bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-x-auto">
+          <div class="px-md py-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Buyer Dispatch Invoices</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Bulk off-taker receivables</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Invoice ID</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Buyer</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Dispatched</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Invoice Total</th>
+                <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#INV-902</span></td>
+                <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Alpine Dairy Processors</span></td>
+                <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3,200 L</span></td>
+                <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$4,160.00</span></td>
+                <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Due Dec 9</span></td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#INV-901</span></td>
+                <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">MeadowFresh Creamery</span></td>
+                <td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1,450 L</span></td>
+                <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$1,957.50</span></td>
+                <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- PAGE 4: USERS & MEMBERS -->
+      <section id="page-users" class="app-page hidden flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Users &amp; Members</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Register new farmers, dairy buyers, and collection center staff with their payout details.</p>
+          </div>
+          <div class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <button type="button" data-role="All" class="role-filter px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All</button>
+            <button type="button" data-role="Farmer" class="role-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Farmers</button>
+            <button type="button" data-role="Buyer" class="role-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Buyers</button>
+            <button type="button" data-role="Staff" class="role-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Staff</button>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex flex-col gap-xs pb-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface">Add New User</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Assign a cooperative ID and payout channel immediately.</p>
+            </header>
+
+            <form id="add-user-form" class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Full name or business</span>
+                <input id="user-name" type="text" placeholder="e.g. Mary Wambui" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Role</span>
+                  <select id="user-role" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="Farmer">Farmer</option>
+                    <option value="Buyer">Buyer</option>
+                    <option value="Staff">Staff</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Route / Center</span>
+                  <select id="user-route" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="North Ridge">North Ridge</option>
+                    <option value="Riverbank">Riverbank</option>
+                    <option value="Valley Meadow">Valley Meadow</option>
+                    <option value="Highland Spur">Highland Spur</option>
+                    <option value="Center #04">Center #04</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Phone number</span>
+                <input id="user-phone" type="tel" placeholder="+254 712 345 678" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+                <span class="text-label-lg">Add Member</span>
+              </button>
+            </form>
+          </article>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-x-auto">
+            <div class="px-md py-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface">Cooperative Directory</h2>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-md pointer-events-none" aria-hidden="true">search</span>
+                <input id="user-search" type="search" placeholder="Search name, ID, or route..." class="rounded-full border border-outline-variant bg-surface-container-low pl-2xl pr-md py-xs text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </div>
+            </div>
+
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Name</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Role</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Route</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Phone</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="user-table-body" class="divide-y divide-outline-variant">
+                <tr data-role-row="Farmer" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">FRM-104</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Samuel Kiprop</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-md">Farmer</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">North Ridge</span></td>
+                  <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+254 711 204 812</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Active</span></td>
+                </tr>
+                <tr data-role-row="Buyer" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">BUY-012</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Alpine Dairy Processors</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">Buyer</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Bulk Tanker</span></td>
+                  <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+254 700 441 900</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Active</span></td>
+                </tr>
+                <tr data-role-row="Staff" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">USR-001</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Grace Wanjiku</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Staff</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Center #04</span></td>
+                  <td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">+254 720 118 450</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- PAGE 5: VETERINARY SERVICES -->
+      <section id="page-veterinary" class="app-page hidden flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Veterinary Services</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Request on-farm veterinary visits, schedule herd vaccinations, and track cooperative vet dispatches.</p>
+          </div>
+          <div class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span>Emergency Vet Desk: +254 700 220 911</span>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">On-Call Veterinarians</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">3 Active</span>
+            <span class="font-body text-body-sm text-on-surface-variant">2 mobile units • 1 center clinic</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Scheduled Visits Today</span>
+            <span id="vet-visit-count" class="font-headline text-headline-lg text-on-surface tabular-nums">5 Visits</span>
+            <span class="font-body text-body-sm text-on-surface-variant">3 routine • 2 urgent checkups</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Herd Vaccination Rate</span>
+            <span class="font-headline text-headline-lg text-secondary tabular-nums">94.2%</span>
+            <span class="font-body text-body-sm text-on-surface-variant">1,840 dairy cattle covered</span>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex flex-col gap-xs pb-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface">Request Vet Visit</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Service fees can be deducted from weekly milk payouts.</p>
+            </header>
+
+            <form id="vet-request-form" class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Farmer</span>
+                <select id="vet-farmer" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Samuel Kiprop|North Ridge">FRM-104 — Samuel Kiprop (North Ridge)</option>
+                  <option value="Beatrice Muthoni|Riverbank">FRM-108 — Beatrice Muthoni (Riverbank)</option>
+                  <option value="David Ochieng|Valley Meadow">FRM-112 — David Ochieng (Valley Meadow)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Service Type</span>
+                <select id="vet-service" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Mastitis Check">Mastitis Check &amp; Treatment</option>
+                  <option value="Artificial Insemination">Artificial Insemination (AI)</option>
+                  <option value="Herd Vaccination">Herd Vaccination</option>
+                  <option value="Emergency Illness">Emergency Illness / Calving</option>
+                </select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Urgency</span>
+                  <select id="vet-urgency" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="Routine">Routine</option>
+                    <option value="Urgent">Urgent</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Assigned Vet</span>
+                  <select id="vet-doctor" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="Dr. Amos Kipkoech">Dr. Amos Kipkoech</option>
+                    <option value="Dr. Lydia Mwangi">Dr. Lydia Mwangi</option>
+                  </select>
+                </label>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">medical_services</span>
+                <span class="text-label-lg">Book Vet Visit</span>
+              </button>
+            </form>
+          </article>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-x-auto">
+            <div class="px-md py-md border-b border-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Veterinary Dispatch Queue</h2>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Visit ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Farmer</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Service</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Veterinarian</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="vet-table-body" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#VET-310</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">David Ochieng</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface">Mastitis Check</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Dr. Amos Kipkoech</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">En Route</span></td>
+                </tr>
+                <tr class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#VET-309</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Samuel Kiprop</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface">Artificial Insemination</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Dr. Lydia Mwangi</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">Scheduled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- PAGE 6: DELIVERY SERVICES -->
+      <section id="page-delivery" class="app-page hidden flex flex-col gap-lg">
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance">Delivery Services</h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Coordinate farm milk pickups, chilled buyer tanker dispatches, and dairy feed deliveries.</p>
+          </div>
+          <div class="inline-flex items-center gap-xs p-xs rounded-full bg-surface-container-low border border-outline-variant">
+            <button type="button" data-filter="All" class="dlv-filter px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">All</button>
+            <button type="button" data-filter="Bulk Dispatch" class="dlv-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Bulk Dispatch</button>
+            <button type="button" data-filter="Milk Pickup" class="dlv-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Milk Pickup</button>
+            <button type="button" data-filter="Farm Supply" class="dlv-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">Farm Supply</button>
+          </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Active Fleet</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">4 Vehicles</span>
+            <span class="font-body text-body-sm text-on-surface-variant">2 tankers • 2 route vans</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Dispatched Milk Today</span>
+            <span class="font-headline text-headline-lg text-on-surface tabular-nums">4,650 L</span>
+            <span class="font-label text-label-md text-secondary">Maintained at 3.8°C</span>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Scheduled Runs</span>
+            <span id="dlv-count" class="font-headline text-headline-lg text-on-surface tabular-nums">4 Runs</span>
+            <span class="font-body text-body-sm text-on-surface-variant">On-time rate: 98.4%</span>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <article class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-lg shadow-sm flex flex-col gap-md">
+            <header class="flex flex-col gap-xs pb-sm border-b border-outline-variant">
+              <h2 class="font-headline text-headline-sm text-on-surface">Schedule Delivery</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Assign a cooperative vehicle for buyer dispatch, pickup, or farm supply.</p>
+            </header>
+
+            <form id="delivery-form" class="flex flex-col gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Delivery Type</span>
+                <select id="dlv-type" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option value="Bulk Dispatch">Bulk Milk Dispatch (Buyer)</option>
+                  <option value="Milk Pickup">Route Milk Pickup (Farmers)</option>
+                  <option value="Farm Supply">Dairy Feed &amp; Can Delivery</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface">Destination or route</span>
+                <input id="dlv-dest" type="text" placeholder="e.g. Alpine Dairy or North Ridge" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <div class="grid grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Vehicle &amp; Driver</span>
+                  <select id="dlv-vehicle" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                    <option value="Tanker #02 • J. Mutua">Tanker #02 • J. Mutua</option>
+                    <option value="Van #01 • P. Kiptoo">Van #01 • P. Kiptoo</option>
+                    <option value="Pickup #04 • S. Naliaka">Pickup #04 • S. Naliaka</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md text-on-surface">Load / Qty</span>
+                  <input id="dlv-load" type="text" placeholder="e.g. 1,200 L" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md font-mono text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label hover:bg-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+                <span class="text-label-lg">Dispatch Delivery</span>
+              </button>
+            </form>
+          </article>
+
+          <div class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm overflow-x-auto">
+            <div class="px-md py-md border-b border-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface">Active Deliveries &amp; Pickups</h2>
+              <span class="font-body text-body-sm text-on-surface-variant">Center #04 Logistics</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">ID</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Type</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Destination / Route</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Vehicle</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant text-right">Load</th>
+                  <th scope="col" class="px-md py-sm font-label text-label-md text-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dlv-table-body" class="divide-y divide-outline-variant">
+                <tr data-type-row="Bulk Dispatch" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#DLV-518</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Bulk Dispatch</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Alpine Dairy Processors</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Tanker #02 • J. Mutua</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">3,200 L</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">In Transit</span></td>
+                </tr>
+                <tr data-type-row="Milk Pickup" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#DLV-516</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Milk Pickup</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">Highland Spur Route</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Pickup #04 • S. Naliaka</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">640 L</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Completed</span></td>
+                </tr>
+                <tr data-type-row="Farm Supply" class="hover:bg-surface-container-low">
+                  <td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#DLV-515</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Farm Supply</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">North Ridge (12 Bags Feed)</span></td>
+                  <td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">Pickup #04 • S. Naliaka</span></td>
+                  <td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">600 kg</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">Scheduled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Unified page router linking every sidebar nav button and action button to its page
+      function switchPage(pageId) {
+        Array.prototype.forEach.call(document.querySelectorAll('.app-page'), function (section) {
+          section.classList.toggle('hidden', section.id !== 'page-' + pageId);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.nav-btn'), function (btn) {
+          var isActive = btn.getAttribute('data-nav') === pageId;
+          btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+          btn.className = isActive
+            ? 'nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change'
+            : 'nav-btn w-full text-left flex items-center gap-sm px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label transition-colors duration-state-change';
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.style.fontVariationSettings = isActive ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+        window.scrollTo(0, 0);
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (btn) {
+        btn.addEventListener('click', function () {
+          switchPage(btn.getAttribute('data-nav'));
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('[data-nav-target]'), function (btn) {
+        btn.addEventListener('click', function () {
+          switchPage(btn.getAttribute('data-nav-target'));
+        });
+      });
+
+      // Milk Production Log logic
+      var volInput = document.getElementById('volume-input');
+      var fatInput = document.getElementById('fat-input');
+      var calcEl = document.getElementById('calc-payout');
+      var milkForm = document.getElementById('milk-log-form');
+      var milkTbody = document.getElementById('milk-ledger-body');
+      var totalLiters = 229.0, totalValue = 138.19, batchNum = 843, rowCount = 5;
+
+      function updateCalc() {
+        var v = parseFloat(volInput.value) || 0;
+        var f = parseFloat(fatInput.value) || 4.0;
+        var rate = 0.58 + Math.max(0, (f - 4.0) * 0.05);
+        calcEl.textContent = '$' + (v * rate).toFixed(2);
+      }
+      volInput.addEventListener('input', updateCalc);
+      fatInput.addEventListener('input', updateCalc);
+
+      milkForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var farmerParts = document.getElementById('farmer-select').value.split('|');
+        var v = parseFloat(volInput.value) || 0;
+        var f = parseFloat(fatInput.value) || 4.0;
+        var s = parseFloat(document.getElementById('snf-input').value) || 8.5;
+        var val = v * (0.58 + Math.max(0, (f - 4.0) * 0.05));
+        var tr = document.createElement('tr');
+        tr.className = 'bg-secondary-container/30 hover:bg-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#MLK-0' + batchNum + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">' + farmerParts[1] + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Just now</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">' + v.toFixed(1) + ' L</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + f.toFixed(1) + '% / ' + s.toFixed(1) + '%</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$' + val.toFixed(2) + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Verified</span></td>';
+        milkTbody.insertBefore(tr, milkTbody.firstChild);
+        batchNum += 1; rowCount += 1; totalLiters += v; totalValue += val;
+        document.getElementById('shift-total-liters').textContent = totalLiters.toFixed(1) + ' L';
+        document.getElementById('shift-count').textContent = String(rowCount);
+        document.getElementById('shift-total-value').textContent = '$' + totalValue.toFixed(2);
+      });
+
+      document.getElementById('log-search').addEventListener('input', function () {
+        var q = this.value.toLowerCase();
+        Array.prototype.forEach.call(milkTbody.rows, function (r) {
+          r.style.display = r.textContent.toLowerCase().indexOf(q) !== -1 ? '' : 'none';
+        });
+      });
+
+      // Payments logic
+      var payAmount = document.getElementById('pay-amount');
+      var payDeduction = document.getElementById('pay-deduction');
+      var netPayout = document.getElementById('net-payout');
+      var settledTotal = 3984.00, payId = 2046;
+
+      function updateNet() {
+        netPayout.textContent = '$' + Math.max(0, (parseFloat(payAmount.value) || 0) - (parseFloat(payDeduction.value) || 0)).toFixed(2);
+      }
+      payAmount.addEventListener('input', updateNet);
+      payDeduction.addEventListener('input', updateNet);
+      document.getElementById('pay-farmer').addEventListener('change', function () {
+        payAmount.value = this.value.split('|')[2];
+        updateNet();
+      });
+
+      document.getElementById('payment-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var parts = document.getElementById('pay-farmer').value.split('|');
+        var net = Math.max(0, (parseFloat(payAmount.value) || 0) - (parseFloat(payDeduction.value) || 0));
+        var channel = document.getElementById('pay-method').value;
+        var tr = document.createElement('tr');
+        tr.className = 'bg-secondary-container/30 hover:bg-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#PAY-' + payId + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">' + parts[1] + '</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">—</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">$' + net.toFixed(2) + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">' + channel + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Settled</span></td>';
+        document.getElementById('payout-ledger-body').insertBefore(tr, document.getElementById('payout-ledger-body').firstChild);
+        payId += 1; settledTotal += net;
+        document.getElementById('settled-total').textContent = '$' + settledTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.pay-tab'), function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          Array.prototype.forEach.call(document.querySelectorAll('.pay-tab'), function (t) {
+            t.className = 'pay-tab px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          tab.className = 'pay-tab px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          document.getElementById('panel-farmers').classList.toggle('hidden', target !== 'farmers');
+          document.getElementById('panel-buyers').classList.toggle('hidden', target !== 'buyers');
+        });
+      });
+
+      // Users & Members logic
+      var userTbody = document.getElementById('user-table-body');
+      var nextUserNum = 130;
+      document.getElementById('add-user-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('user-name').value.trim();
+        var role = document.getElementById('user-role').value;
+        var route = document.getElementById('user-route').value;
+        var phone = document.getElementById('user-phone').value.trim();
+        if (!name || !phone) return;
+        var prefix = role === 'Farmer' ? 'FRM-' : role === 'Buyer' ? 'BUY-' : 'USR-';
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-role-row', role);
+        tr.className = 'bg-secondary-container/30 hover:bg-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + prefix + nextUserNum + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">' + name + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-container-low text-on-surface font-label text-label-md">' + role + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">' + route + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">' + phone + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Active</span></td>';
+        userTbody.insertBefore(tr, userTbody.firstChild);
+        nextUserNum += 1;
+        this.reset();
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.role-filter'), function (btn) {
+        btn.addEventListener('click', function () {
+          var role = btn.getAttribute('data-role');
+          Array.prototype.forEach.call(document.querySelectorAll('.role-filter'), function (b) {
+            b.className = 'role-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          btn.className = 'role-filter px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          Array.prototype.forEach.call(userTbody.rows, function (r) {
+            r.style.display = (role === 'All' || r.getAttribute('data-role-row') === role) ? '' : 'none';
+          });
+        });
+      });
+
+      // Veterinary logic
+      var vetNum = 311, vetCount = 5;
+      document.getElementById('vet-request-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var farmer = document.getElementById('vet-farmer').value.split('|')[0];
+        var service = document.getElementById('vet-service').value;
+        var urgency = document.getElementById('vet-urgency').value;
+        var doctor = document.getElementById('vet-doctor').value;
+        var tr = document.createElement('tr');
+        tr.className = 'bg-secondary-container/30 hover:bg-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#VET-' + vetNum + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">' + farmer + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface">' + service + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">' + doctor + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full ' + (urgency === 'Urgent' ? 'bg-error-container text-on-error-container' : 'bg-tertiary-container text-on-tertiary-container') + ' font-label text-label-md">' + urgency + '</span></td>';
+        document.getElementById('vet-table-body').insertBefore(tr, document.getElementById('vet-table-body').firstChild);
+        vetNum += 1; vetCount += 1;
+        document.getElementById('vet-visit-count').textContent = vetCount + ' Visits';
+      });
+
+      // Delivery logic
+      var dlvTbody = document.getElementById('dlv-table-body');
+      var dlvNum = 519, dlvCount = 4;
+      document.getElementById('delivery-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var type = document.getElementById('dlv-type').value;
+        var dest = document.getElementById('dlv-dest').value.trim();
+        var vehicle = document.getElementById('dlv-vehicle').value;
+        var load = document.getElementById('dlv-load').value.trim();
+        if (!dest || !load) return;
+        var tr = document.createElement('tr');
+        tr.setAttribute('data-type-row', type);
+        tr.className = 'bg-secondary-container/30 hover:bg-surface-container-low';
+        tr.innerHTML =
+          '<td class="px-md py-sm min-h-[48px]"><span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#DLV-' + dlvNum + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">' + type + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-md text-on-surface font-medium">' + dest + '</span></td>' +
+          '<td class="px-md py-sm"><span class="font-body text-body-sm text-on-surface-variant">' + vehicle + '</span></td>' +
+          '<td class="px-md py-sm text-right"><span class="font-mono text-mono-md text-on-surface tabular-nums">' + load + '</span></td>' +
+          '<td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">Scheduled</span></td>';
+        dlvTbody.insertBefore(tr, dlvTbody.firstChild);
+        dlvNum += 1; dlvCount += 1;
+        document.getElementById('dlv-count').textContent = dlvCount + ' Runs';
+        this.reset();
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('.dlv-filter'), function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          Array.prototype.forEach.call(document.querySelectorAll('.dlv-filter'), function (b) {
+            b.className = 'dlv-filter px-md py-xs rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          btn.className = 'dlv-filter px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change';
+          Array.prototype.forEach.call(dlvTbody.rows, function (r) {
+            r.style.display = (f === 'All' || r.getAttribute('data-type-row') === f) ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
